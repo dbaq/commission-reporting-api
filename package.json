@@ -1,0 +1,49 @@
+{
+  "name": "take-home-assignment-nodejs-payments",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Commission reporting API take-home assignment",
+  "main": "dist/src/server.js",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc",
+    "start": "node dist/src/server.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/reside-eng/take-home-assignment-nodejs-payments.git"
+  },
+  "keywords": [
+    "typescript",
+    "fastify",
+    "postgresql",
+    "reporting-api"
+  ],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/reside-eng/take-home-assignment-nodejs-payments/issues"
+  },
+  "homepage": "https://github.com/reside-eng/take-home-assignment-nodejs-payments#readme",
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "fastify": "^5.10.0",
+    "pg": "^8.22.0",
+    "reflect-metadata": "^0.2.2",
+    "typeorm": "^1.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.1.1",
+    "@types/supertest": "^7.2.1",
+    "supertest": "^7.2.2",
+    "tsx": "^4.23.1",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.10"
+  }
+}

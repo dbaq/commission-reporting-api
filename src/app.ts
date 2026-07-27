@@ -7,9 +7,15 @@ import { AppError } from "./errors/app-error";
 import { commissionsRoutes } from "./routes/commissions.routes";
 import { reportsRoutes } from "./routes/reports.routes";
 
-export function buildApp(): FastifyInstance {
+interface BuildAppOptions {
+    logger?: boolean;
+}
+
+export function buildApp(
+    options: BuildAppOptions = {}
+): FastifyInstance {
     const app = Fastify({
-        logger: true
+        logger: options.logger ?? true
     });
 
     app.setErrorHandler(

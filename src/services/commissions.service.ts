@@ -14,6 +14,10 @@ export class CommissionsService {
         private readonly commissionsRepository: CommissionReader
     ) {}
 
+    /**
+     * Returns a paginated list of commissions matching the supplied filters.
+     * The repository includes allocation breakdowns for each commission.
+     */
     public async list(
         query: CommissionListQuery
     ): Promise<CommissionListResponse> {

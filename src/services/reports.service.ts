@@ -17,6 +17,10 @@ export class ReportsService {
         private readonly summaryReader: SummaryReader
     ) {}
 
+    /**
+     * Produces aggregate commission metrics for a reporting period,
+     * including breakdowns by status and allocation party type.
+     */
     public async getSummary(
         query: SummaryQuery
     ): Promise<SummaryResponse> {
@@ -27,6 +31,8 @@ export class ReportsService {
             this.summaryReader.getPartyTypeSummaries(query)
         ]);
 
+        // Initialize every known category so periods with no matching rows
+        // still return a stable response shape with zero values.
         const byStatus = this.createEmptyStatusSummary();
         const byPartyType = this.createEmptyPartyTypeSummary();
 

@@ -18,6 +18,7 @@ export function buildApp(
         logger: options.logger ?? true
     });
 
+    // Map domain, validation, and unexpected failures to a consistent JSON shape.
     app.setErrorHandler(
         (error, request, reply) => {
             if (error instanceof AppError) {

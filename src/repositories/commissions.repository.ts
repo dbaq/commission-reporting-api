@@ -82,6 +82,8 @@ export class CommissionsRepository {
         const offsetParameter =
             filter.values.length + 2;
 
+        // Paginate commissions before joining allocations so LIMIT/OFFSET
+        // applies to commissions rather than multiplied allocation rows.
         const sql = `
       WITH paged_commissions AS (
         SELECT
@@ -161,6 +163,11 @@ export class CommissionsRepository {
         );
     }
 
+    /**
+     * Builds a parameterized WHERE clause from optional filters.
+     * SQL expressions are controlled by the application, while user values
+     * are passed separately to PostgreSQL.
+     */
     private buildFilter(
         query: NormalizedCommissionListQuery
     ): SqlFilter {

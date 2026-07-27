@@ -35,6 +35,8 @@ export class ReportsRepository {
     ): Promise<StatusSummaryRow[]> {
         const filter = this.buildFilter(query);
 
+        // Group by status in PostgreSQL so the service receives only the
+        // aggregated rows needed to build the reporting response.
         const sql = `
       SELECT
         c.status,
@@ -72,6 +74,8 @@ export class ReportsRepository {
     ): Promise<PartyTypeSummaryRow[]> {
         const filter = this.buildFilter(query);
 
+        // Join allocations to filtered commissions so party-type totals use
+        // the same reporting period and optional team scope.
         const sql = `
       SELECT
         a.party_type,
@@ -106,6 +110,9 @@ export class ReportsRepository {
         }));
     }
 
+    /**
+     * Creates the shared reporting-period filter used by both summary queries.
+     */
     private buildFilter(
         query: SummaryQuery
     ): SqlFilter {

@@ -5,6 +5,7 @@ import Fastify, {
 
 import { AppError } from "./errors/app-error";
 import { commissionsRoutes } from "./routes/commissions.routes";
+import { reportsRoutes } from "./routes/reports.routes";
 
 export function buildApp(): FastifyInstance {
     const app = Fastify({
@@ -58,6 +59,13 @@ export function buildApp(): FastifyInstance {
         commissionsRoutes,
         {
             prefix: "/api/v1/commissions"
+        }
+    );
+
+    app.register(
+        reportsRoutes,
+        {
+            prefix: "/api/v1/reports"
         }
     );
 

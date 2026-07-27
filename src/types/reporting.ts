@@ -83,3 +83,66 @@ export interface CommissionListResponse {
     data: CommissionResponse[];
     pagination: PaginationResponse;
 }
+
+export interface SummaryQuery {
+    startDate: string;
+    endDate: string;
+    teamId?: string;
+}
+
+export interface SummaryPeriod {
+    startDate: string;
+    endDate: string;
+    teamId: string | null;
+}
+
+export interface StatusSummary {
+    commissionCount: number;
+    totalGciCents: number;
+}
+
+export interface PartyTypeSummary {
+    allocationCount: number;
+    totalAmountCents: number;
+}
+
+export interface SummaryResponse {
+    period: SummaryPeriod;
+
+    currency: string;
+
+    commissionCount: number;
+    totalGciCents: number;
+
+    byStatus: Record<
+        CommissionStatus,
+        StatusSummary
+    >;
+
+    byPartyType: Record<
+        PartyType,
+        PartyTypeSummary
+    >;
+}
+
+export interface StatusSummaryRow {
+    status: CommissionStatus;
+    commissionCount: number;
+    totalGciCents: number;
+}
+
+export interface PartyTypeSummaryRow {
+    partyType: PartyType;
+    allocationCount: number;
+    totalAmountCents: number;
+}
+
+export interface SummaryReader {
+    getStatusSummaries(
+        query: SummaryQuery
+    ): Promise<StatusSummaryRow[]>;
+
+    getPartyTypeSummaries(
+        query: SummaryQuery
+    ): Promise<PartyTypeSummaryRow[]>;
+}

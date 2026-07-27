@@ -1,6 +1,6 @@
 import { AppError } from "../errors/app-error";
-import type { CommissionsRepository } from "../repositories/commissions.repository";
 import type {
+    CommissionReader,
     CommissionListQuery,
     CommissionListResponse,
     NormalizedCommissionListQuery
@@ -11,7 +11,7 @@ const DEFAULT_LIMIT = 20;
 
 export class CommissionsService {
     public constructor(
-        private readonly commissionsRepository: CommissionsRepository
+        private readonly commissionsRepository: CommissionReader
     ) {}
 
     public async list(
@@ -22,7 +22,7 @@ export class CommissionsService {
         const [total, commissions] = await Promise.all([
             this.commissionsRepository.count(normalizedQuery),
             this.commissionsRepository.findMany(normalizedQuery)
-        ] as const);
+        ]);
 
         return {
             data: commissions,

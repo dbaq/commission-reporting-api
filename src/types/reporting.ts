@@ -17,6 +17,16 @@ export const PARTY_TYPES = [
 export type PartyType =
     (typeof PARTY_TYPES)[number];
 
+export interface CommissionReader {
+    count(
+        query: NormalizedCommissionListQuery
+    ): Promise<number>;
+
+    findMany(
+        query: NormalizedCommissionListQuery
+    ): Promise<CommissionResponse[]>;
+}
+
 export interface CommissionListQuery {
     teamId?: string;
     status?: CommissionStatus;
